@@ -22,12 +22,12 @@ proof of principle.
 
 The edges added for this demo have `primary_knowledge_source`
 `rddc:example`, and the CoGEx edges `infores:wikipathways`, `infores:chembl`
-or `infores:indra`. In this demo the external edges are copied into the graph.
+or `infores:indra`. In this demo the external edges are copied into the graph,
+from CoGEx's public REST API.
 
 ## Requirements
 
-- rddc-kg and DGLink's `schema-validation` branch
-- `indra_cogex`, configured with access to the CoGEx Neo4j database
+- Install rddc-kg + it's dependencies
 - Docker, for Neo4j
 - Graphviz, for the figures
 - Playwright with Chrome, for the Neo4j Browser screenshot
@@ -50,11 +50,11 @@ port 7495 and Bolt on port 7697:
 
 ```
 docker run --rm -v rddc-kg-neo4j-data:/data -v "$PWD/neo4j_import":/import \
-    neo4j:5.26-community neo4j-admin database import full --delimiter=TAB \
+    neo4j:5.26.33-community neo4j-admin database import full --delimiter=TAB \
     --nodes=/import/nodes.tsv --relationships=/import/edges.tsv \
     --overwrite-destination neo4j
 docker run -d --name rddc-kg-neo4j -p 7495:7474 -p 7697:7687 \
-    -e NEO4J_AUTH=none -v rddc-kg-neo4j-data:/data neo4j:5.26-community
+    -e NEO4J_AUTH=none -v rddc-kg-neo4j-data:/data neo4j:5.26.33-community
 ```
 
 Run the demo queries and print their results:

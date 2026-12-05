@@ -9,7 +9,7 @@ description = "Knowledge graph construction for the Rare Disease Data Commons (R
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "dglink @ git+https://github.com/gyorilab/dglink.git",
+    "dglink[validate_kg] @ git+https://github.com/gyorilab/dglink.git",
     "gilda",
     "pystow",
 ]
